@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block title %}{{ code }} · Inventory{% endblock %}{% block content %}<div class="form-card mx-auto text-center py-5"><span class="eyebrow">{{ code }}</span><h1 class="h3 mt-2">{{ message }}</h1><a class="btn btn-primary mt-3" href="{{ url_for('main.dashboard') if current_user() else url_for('auth.login') }}">Kembali</a></div>{% endblock %}

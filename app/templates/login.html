@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Login · Inventory AA &amp; EL Shop{% endblock %}
+{% block content %}
+<div class="login-wrap mx-auto">
+  <div class="card border-0 shadow-sm">
+    <div class="card-body p-4 p-md-5">
+      <span class="eyebrow">AKSES SISTEM</span>
+      <h1 class="h3 mt-2 mb-1">Masuk ke Inventory</h1>
+      <p class="text-secondary mb-4">Gunakan akun Admin atau Pemilik yang telah dibuat.</p>
+      <form method="post" novalidate>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="mb-3"><label class="form-label" for="username">Username</label><input class="form-control" id="username" name="username" required autocomplete="username" autofocus></div>
+        <div class="mb-4"><label class="form-label" for="password">Kata sandi</label><input class="form-control" type="password" id="password" name="password" required autocomplete="current-password"></div>
+        <button class="btn btn-primary w-100" type="submit">Login</button>
+      </form>
+      <p class="small text-secondary mt-3 mb-0">Akun awal Admin dibuat melalui perintah bootstrap, bukan akun bawaan.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

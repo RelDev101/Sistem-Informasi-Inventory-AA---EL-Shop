@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Buat Pengajuan Pembelian{% endblock %}
+{% block content %}
+<div class="mb-4"><a href="{{ url_for('procurement.requests_list') }}" class="text-decoration-none">← Pengajuan Pembelian</a><h1 class="h2 mt-2">Buat Pengajuan Pembelian</h1><p class="text-secondary">Pilih satu atau lebih barang. Pengajuan baru berstatus Menunggu dan tidak mengubah saldo stok.</p></div>
+<div class="form-card">
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="row mb-3"><div class="col-md-4"><label class="form-label">Tanggal *</label><input class="form-control" type="date" name="tanggal" value="{{ today }}" required></div></div>
+    <div class="table-responsive"><table class="table" id="detail-barang"><thead><tr><th>Barang</th><th style="width:180px">Jumlah</th></tr></thead><tbody>
+      {% for i in range(3) %}<tr><td><select class="form-select" name="barang_id"><option value="">Pilih barang</option>{% for b in items %}<option value="{{ b['id_barang'] }}">{{ b['kode'] }} — {{ b['nama'] }} (stok {{ b['stok'] }} {{ b['satuan'] }})</option>{% endfor %}</select></td><td><input class="form-control" type="number" min="1" step="1" name="jumlah" placeholder="Jumlah"></td></tr>{% endfor %}
+    </tbody></table></div>
+    <template id="baris-baru"><tr><td><select class="form-select" name="barang_id"><option value="">Pilih barang</option>{% for b in items %}<option value="{{ b['id_barang'] }}">{{ b['kode'] }} — {{ b['nama'] }} (stok {{ b['stok'] }} {{ b['satuan'] }})</option>{% endfor %}</select></td><td><input class="form-control" type="number" min="1" step="1" name="jumlah" placeholder="Jumlah"></td></tr></template>
+    <button class="btn btn-sm btn-outline-secondary mb-3" type="button" id="tambah-baris">Tambah baris barang</button>
+    <div class="d-flex gap-2 mt-3"><button class="btn btn-primary">Kirim Pengajuan</button><a class="btn btn-outline-secondary" href="{{ url_for('procurement.requests_list') }}">Batal</a></div>
+  </form>
+</div>
+<script>document.getElementById('tambah-baris').addEventListener('click', function () { document.querySelector('#detail-barang tbody').appendChild(document.getElementById('baris-baru').content.cloneNode(true)); });</script>
+{% endblock %}

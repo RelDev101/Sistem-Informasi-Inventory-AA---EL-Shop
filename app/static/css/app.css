@@ -1,0 +1,28 @@
+:root { --ink:#18324a; --muted:#66788a; --accent:#145b84; --surface:#fff; --line:#dfe7ee; --soft:#f4f7fa; }
+body { background:#f7f9fb; color:var(--ink); min-height:100vh; }
+.brand { display:flex; align-items:center; gap:.75rem; color:var(--ink); }
+.brand-mark { display:grid; place-items:center; width:42px; height:42px; background:var(--accent); color:#fff; border-radius:12px; font-weight:800; letter-spacing:.04em; }
+.brand small { font-size:.74rem; }
+.main-nav { background:#fff; }
+.main-nav .nav-link { color:#41576c; padding:.45rem .65rem; border-radius:.4rem; font-size:.9rem; }
+.main-nav .nav-link:hover { color:var(--accent); background:var(--soft); }
+.eyebrow { font-size:.7rem; letter-spacing:.12em; font-weight:700; color:#60788b; }
+.stat-card,.panel,.form-card { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:1.1rem; }
+.stat-card { min-height:132px; display:flex; flex-direction:column; gap:.15rem; }
+.stat-card span { color:var(--muted); font-size:.88rem; }
+.stat-card strong { font-size:2rem; color:var(--accent); line-height:1.2; }
+.stat-card small { color:var(--muted); }
+.panel-heading { display:flex; justify-content:space-between; align-items:center; gap:1rem; margin-bottom:1rem; }
+.panel-heading a { font-size:.88rem; text-decoration:none; }
+.panel .table { --bs-table-bg:transparent; }
+.quick-links { display:grid; gap:.3rem; }
+.quick-links a { text-decoration:none; padding:.6rem .25rem; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; }
+.quick-links a:last-child { border-bottom:0; }
+.login-wrap { max-width:460px; padding-top:4vh; }
+.form-card { max-width:900px; }
+.table thead th { white-space:nowrap; color:#455c70; font-size:.82rem; }
+.table td { vertical-align:middle; }
+.status-pill { display:inline-block; border-radius:100px; padding:.2rem .6rem; font-size:.75rem; font-weight:600; background:#e8f2f7; color:#245c78; }
+.status-danger { background:#fff0e8; color:#a8491e; }
+.print-only { display:none; }
+@media print { body { background:#fff; color:#000; } header,nav,footer,.no-print,.alert { display:none!important; } main.container { max-width:none; padding:0!important; } .panel,.form-card { border:0; padding:0; } .print-only { display:block; } .table { font-size:10pt; } }
